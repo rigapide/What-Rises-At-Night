@@ -15,6 +15,11 @@ var the_yeast = null
 
 var round_started: bool = false
 var starting_round: bool = false
+var house_entered: bool = false
+
+
+
+
 
 
 func _process(_delta: float) -> void:

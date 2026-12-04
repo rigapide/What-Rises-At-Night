@@ -33,7 +33,7 @@ func _ready() -> void:
 	objective_text.text = ""
 	
 	BakerVars.round_started = false
-	
+	BakerVars.house_entered = false
 
 
 
@@ -41,15 +41,11 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	
 	
-	if phase == 0 and BakerVars.starting_round == true:
+	if phase == 0 and BakerVars.house_entered == true:
 		
 		
 		
-		
-		
-		
-		BakerVars.starting_round = false
-		BakerVars.round_started = true
+		phase_timer.wait_time = 1
 		phase_timer.start()
 		
 	
@@ -62,7 +58,7 @@ func _process(_delta: float) -> void:
 	
 	
 	
-	if BakerVars.round_started == true:
+	if BakerVars.house_entered == true:
 		update_label(phase_timer.time_left)
 	
 	
@@ -79,7 +75,7 @@ func _on_phase_timer_timeout() -> void:
 	match phase:
 		0:
 			phase = 1
-			phase_time = 10
+			phase_time = 120
 			phase_timer.wait_time = phase_time
 			update_label(phase_timer.time_left)
 			phase_timer.start()

@@ -19,8 +19,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 #camera zoom
 func _process(_delta: float) -> void:
-	#locks zoom on inventory open
-			#print(invopen)
 	
 	
 	
