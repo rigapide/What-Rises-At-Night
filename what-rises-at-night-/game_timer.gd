@@ -47,6 +47,8 @@ func _process(_delta: float) -> void:
 		
 		phase_timer.wait_time = 1
 		phase_timer.start()
+		BakerVars.house_entered = false
+		BakerVars.starting_round = true
 		
 	
 	
@@ -58,7 +60,7 @@ func _process(_delta: float) -> void:
 	
 	
 	
-	if BakerVars.house_entered == true:
+	if BakerVars.starting_round == true:
 		update_label(phase_timer.time_left)
 	
 	
