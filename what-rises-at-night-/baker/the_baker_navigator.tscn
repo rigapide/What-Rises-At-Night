@@ -35,7 +35,10 @@ height = 14.0
 height = 3.5
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_npmfu"]
-radius = 30.0
+radius = 20.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ki0vq"]
+radius = 10.0
 
 [node name="The Baker_navigator" type="CharacterBody3D" unique_id=449964478]
 collision_layer = 4
@@ -179,3 +182,11 @@ collision_mask = 512
 [node name="CollisionShape3D" type="CollisionShape3D" parent="VertTracker/Ingridient detector" unique_id=1809781295]
 shape = SubResource("SphereShape3D_npmfu")
 debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="ingridient pickup region" type="Area3D" parent="VertTracker" unique_id=242218888]
+collision_layer = 0
+collision_mask = 512
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VertTracker/ingridient pickup region" unique_id=590546367]
+shape = SubResource("SphereShape3D_ki0vq")
+debug_color = Color(0.88976365, 0.0002452743, 0.7904929, 0.41960785)

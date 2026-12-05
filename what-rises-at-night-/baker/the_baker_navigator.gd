@@ -44,7 +44,7 @@ var update_time = 0.0
 
 
 @onready var ingridient_detector = $"VertTracker/Ingridient detector"
-
+@onready var pickup_region = $"VertTracker/ingridient pickup region"
 
 
 
@@ -196,8 +196,9 @@ func _physics_process(delta: float) -> void:
 		targeting_item = true
 		
 		
-		
-		
+	else:
+		target = BakerVars.player
+	
 	
 	
 	if holding_item == true:
@@ -205,7 +206,27 @@ func _physics_process(delta: float) -> void:
 	
 	
 	
-	
+	if targeting_item and mover.navigation_finished and ingridient_detector.has_overlapping_areas():
+		
+		
+		var current_targets = ingridient_detector.get_overlapping_areas()
+		var current_target = current_targets[0]
+		
+		if pickup_region.has_overlapping_areas():
+			pass
+		else:
+			
+			if current_target.global_position.y < VertTracker.global_position.y:
+				
+				VertTracker.position.y = VertTracker.position.y - 1 * delta
+			if current_target.global_position.y > VertTracker.global_position.y:
+				VertTracker.global_position.y = VertTracker.position.y + 2 * delta
+				
+			if VertTracker.global_position.y == current_target.global_position.y + 2 or VertTracker.global_position.y == current_target.global_position.y - 2:
+				
+				VertTracker.global_position.y = VertTracker.global_position.y
+				
+			
 	
 	
 	
