@@ -82,7 +82,7 @@ func move_to_nxt_spot(Delta: float, _Speed: float = speed):
 	if update_time <= 0.0:
 		update_time = time_to_update
 		if target:
-			set_target(target.position)
+			set_target(target.global_position)
 	
 	
 	if not is_on_floor():
@@ -322,7 +322,7 @@ func where_to_wander():
 	
 	pass
 
-func set_target(current_target = target.position):
+func set_target(current_target = target.global_position):
 	mover.set_target_position(current_target)
 
 

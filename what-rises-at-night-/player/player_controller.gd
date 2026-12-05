@@ -132,7 +132,7 @@ func _physics_process(delta: float) -> void:
 func pick_up_item():
 	print("lookin at some yeast")
 	
-	item = collider.owner
+	item = collider.get_parent()
 	item.reparent(hold_spot)
 	item.global_position = hold_spot.global_position
 	item.rotation = camera.rotation
@@ -154,8 +154,11 @@ func drop_item():
 	item.scale.y = 1
 	item.scale.z = 1
 	
-	item.global_position = looking_point
+	
+	
 	item.reparent(get_tree().root)
+	item.global_position = looking_point
+	
 	
 	
 	item = null 

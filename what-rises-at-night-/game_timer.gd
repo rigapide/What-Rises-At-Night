@@ -77,7 +77,7 @@ func _on_phase_timer_timeout() -> void:
 	match phase:
 		0:
 			phase = 1
-			phase_time = 120
+			phase_time = 5
 			phase_timer.wait_time = phase_time
 			update_label(phase_timer.time_left)
 			phase_timer.start()
